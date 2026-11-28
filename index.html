@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>list-net-growth | OneGTMLab</title>
+<meta name="description" content="Lua library and CLI: email list opening size, new, lost, net change, growth and churn rate per month from a CSV of subscribers.">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1f23}pre{background:#f6f8fa;padding:1rem;overflow:auto}code{background:#f6f8fa;padding:.1em .3em}table{border-collapse:collapse}td,th{border:1px solid #d0d7de;padding:.3rem .6rem}</style>
+</head><body>
+<main>
+<h1>list-net-growth</h1>
+<p>Lua command line tool and library. Give it a CSV with new subscribers, unsubscribes and bounces per month and it prints, month by month, the opening list size, new subscribers, lost subscribers (unsubscribes plus bounced), net change, closing size, growth rate (net change / opening size) and churn rate (lost / opening size), then the totals over the period. Months are sorted, and rows for the same month are added together.</p>
+<p>Part of the <a href="https://www.onegtmlab.dev">OneGTMLab</a> free GTM tools. Background on the idea: <a href="https://www.onegtmlab.dev/glossary/lead-magnet">lead magnet</a>.</p>
+<h2>Install</h2>
+<pre class="notranslate"><code class="notranslate">luarocks install list-net-growth
+</code></pre>
+<h2>Use</h2>
+<p>CSV columns: month, new_subscribers, unsubscribes, bounced. Use --start N for the list size at the start of the first month (default 0). Growth and churn show n/a when the opening size is 0. The tool stops with an error if a closing size would go negative. The totals line uses the opening size of the first month as its base.</p>
+<pre class="notranslate"><code class="notranslate">$ lua bin/list-net-growth --start 5000 sample.csv
+month       opening     new    lost      net   closing   growth    churn
+2026-01        5000     400      80      320      5320     6.4%     1.6%
+2026-02        5320     350      70      280      5600     5.3%     1.3%
+2026-03        5600     500     120      380      5980     6.8%     2.1%
+2026-04        5980     300      80      220      6200     3.7%     1.3%
+2026-05        6200     250     150      100      6300     1.6%     2.4%
+2026-06        6300     200     200        0      6300     0.0%     3.2%
+TOTAL          5000    2000     700     1300      6300    26.0%    14.0%
+</code></pre>
+<h2>Test</h2>
+<pre class="notranslate"><code class="notranslate">lua tests/run.lua
+</code></pre>
+<p>Offline, no network calls, no dependencies beyond the language runtime. MIT licensed.</p>
+</main>
+<footer><p>Source: <a href="https://github.com/jaizendra-netizen/list-net-growth">github.com/jaizendra-netizen/list-net-growth</a>. Maintained by <a href="https://www.onegtmlab.dev">OneGTMLab</a>.</p></footer>
+</body></html>

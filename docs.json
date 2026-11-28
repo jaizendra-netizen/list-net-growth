@@ -1,0 +1,10 @@
+{
+  "name": "list-net-growth",
+  "description": "Lua library and CLI: email list opening size, new, lost, net change, growth and churn rate per month from a CSV of subscribers.",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}

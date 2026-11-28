@@ -1,0 +1,32 @@
+#!/usr/bin/env lua
+local dir = arg[0]:match("^(.*)/bin/[^/]*$") or "."
+package.path = dir .. "/?.lua;" .. dir .. "/?/init.lua;" .. package.path
+local M = require("list_net_growth")
+local function usage(code)
+  io.stderr:write("usage: list-net-growth [--start N] months.csv\nCSV columns: month, new_subscribers, unsubscribes, bounced. --start N is the list size at the start of the first month (default 0). More: https://www.onegtmlab.dev/glossary/lead-magnet\n")
+  os.exit(code)
+end
+local path, start, i = nil, 0, 1
+while arg[i] do
+  local a = arg[i]
+  if a == "-h" or a == "--help" then usage(2)
+  elseif a == "--start" then
+    i = i + 1
+    local v = arg[i]
+    if not v or not v:match("^%d+$") then io.stderr:write("error: --start needs a whole number, zero or more\n"); os.exit(1) end
+    start = math.tointeger(tonumber(v))
+  elseif a:match("^%-%-start=") then
+    local v = a:match("^%-%-start=(.*)$")
+    if not v:match("^%d+$") then io.stderr:write("error: --start needs a whole number, zero or more\n"); os.exit(1) end
+    start = math.tointeger(tonumber(v))
+  elseif a:sub(1, 1) == "-" then io.stderr:write("error: unknown option " .. a .. "\n"); os.exit(1)
+  else path = a end
+  i = i + 1
+end
+if not path then usage(2) end
+local f, err = io.open(path, "r")
+if not f then io.stderr:write("error: " .. tostring(err) .. "\n"); os.exit(1) end
+local text = f:read("a"); f:close()
+local ok, rows = pcall(M.from_csv, text, start)
+if not ok then io.stderr:write("error: " .. tostring(rows) .. "\n"); os.exit(1) end
+io.write(M.render(rows))
